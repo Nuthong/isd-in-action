@@ -2,6 +2,7 @@ package tacos;
 
 import java.math.BigDecimal;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -64,16 +65,29 @@ public class TacoOrder implements Serializable {
     this.tacos.add(taco);
   }
 
+<<<<<<< HEAD
   public BigDecimal getPrice() {
+=======
+  public BigDecimal getTotalPrice() {
+>>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
     BigDecimal total = BigDecimal.ZERO;
     for (Taco taco : tacos) {
       total = total.add(taco.getPrice());
     }
     return total;
   }
+<<<<<<< HEAD
   public void removeTaco(int index) {
     if (index >= 0 && index < this.tacos.size()){
       this.tacos.remove(index);
     }
   }
+=======
+
+  public void removeTaco(int index) {
+  if (index >= 0 && index < this.tacos.size()) {
+    this.tacos.remove(index);
+  }
+}
+>>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
 }
