@@ -2,7 +2,7 @@ package tacos;
 
 import java.math.BigDecimal;
 import java.io.Serializable;
-import java.math.BigDecimal;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -12,6 +12,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
@@ -32,6 +33,9 @@ public class TacoOrder implements Serializable {
   private Long id;
 
   private Date placedAt = new Date();
+
+  @ManyToOne 
+  private User user;
 
   @NotBlank(message="Delivery name is required")
   private String deliveryName;
@@ -65,29 +69,17 @@ public class TacoOrder implements Serializable {
     this.tacos.add(taco);
   }
 
-<<<<<<< HEAD
-  public BigDecimal getPrice() {
-=======
   public BigDecimal getTotalPrice() {
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
     BigDecimal total = BigDecimal.ZERO;
     for (Taco taco : tacos) {
       total = total.add(taco.getPrice());
     }
     return total;
   }
-<<<<<<< HEAD
+  
   public void removeTaco(int index) {
     if (index >= 0 && index < this.tacos.size()){
       this.tacos.remove(index);
     }
   }
-=======
-
-  public void removeTaco(int index) {
-  if (index >= 0 && index < this.tacos.size()) {
-    this.tacos.remove(index);
-  }
-}
->>>>>>> a3a44c001c9401a2dcd2b041b1e0944a7139bdf9
 }
