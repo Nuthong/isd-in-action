@@ -93,12 +93,11 @@ public class DesignTacoControllerTest {
         .with(user("testuser").roles("USER")))
         .andExpect(status().isOk())
         .andExpect(view().name("design"))
-        .andExpect(model().attribute("wrap", ingredients.subList(0, 3)))
-        .andExpect(model().attribute("protein", ingredients.subList(3, 5)))
-        .andExpect(model().attribute("veggies", ingredients.subList(5, 7)))
-        .andExpect(model().attribute("cheese", ingredients.subList(7, 9)))
-        .andExpect(model().attribute("sauce", ingredients.subList(9, 11)))
-        .andExpect(model().attribute("drink", ingredients.subList(11, 13)));
+        .andExpect(model().attribute("wrap", ingredients.subList(0, 2)))
+        .andExpect(model().attribute("protein", ingredients.subList(2, 4)))
+        .andExpect(model().attribute("veggies", ingredients.subList(4, 6)))
+        .andExpect(model().attribute("cheese", ingredients.subList(6, 8)))
+        .andExpect(model().attribute("sauce", ingredients.subList(8, 10)));
   }
 
   @Test

@@ -48,15 +48,14 @@ public class OrderController {
     if (order.getDeliveryZip() == null) {
       order.setDeliveryZip(user.getZip());
     }
-
     return "orderForm";
   }
 
-  @PostMapping
+@PostMapping
   public String processOrder(@Valid TacoOrder order, Errors errors,
       SessionStatus sessionStatus,
       @AuthenticationPrincipal User user) {
-
+      
     if (errors.hasErrors()) {
       return "orderForm";
     }
@@ -64,7 +63,7 @@ public class OrderController {
     order.setUser(user);
     orderRepo.save(order);
 
-    log.info("Order submitted: {}",order);
+    log.debug("Order submitted: {}", order);
     sessionStatus.setComplete();
 
     return "redirect:/";
